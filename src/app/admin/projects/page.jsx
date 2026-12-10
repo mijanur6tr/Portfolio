@@ -1,8 +1,7 @@
 import prisma from '@/lib/prisma';
 import Link from 'next/link';
-import { Plus, Edit3, ExternalLink, FolderGit2 } from 'lucide-react';
+import { Plus, Edit3, ExternalLink, Globe } from 'lucide-react';
 import DeleteProjectButton from './DeleteProjectButton';
-import ReorderProjectButtons from './ReorderProjectButtons';
 
 export const revalidate = 0;
 
@@ -26,7 +25,7 @@ export default async function AdminProjectsPage() {
             Project Showcase Management
           </h1>
           <p className="text-xs text-neutral-400 font-mono mt-1">
-            Maintain project portfolio entries, live demo links, repository URLs, and Cloudinary graphics
+            Maintain project portfolio entries, live demo links, repository URLs, and descriptions
           </p>
         </div>
 
@@ -50,9 +49,8 @@ export default async function AdminProjectsPage() {
             <table className="w-full text-left text-xs">
               <thead className="bg-[#181628] text-neutral-400 font-mono uppercase text-[10px] tracking-wider border-b border-neutral-800">
                 <tr>
-                  <th className="px-6 py-3.5">Project & Category</th>
+                  <th className="px-6 py-3.5">Project Title & Slug</th>
                   <th className="px-6 py-3.5">Status</th>
-                  <th className="px-6 py-3.5">Order</th>
                   <th className="px-6 py-3.5 text-right">Actions</th>
                 </tr>
               </thead>
@@ -60,11 +58,24 @@ export default async function AdminProjectsPage() {
                 {projects.map((proj) => (
                   <tr key={proj.id} className="hover:bg-[#161427]/60 transition-colors">
                     <td className="px-6 py-4">
-                      <div className="font-bold text-white text-sm line-clamp-1">
+                      {/* Clickable Title to Edit Project */}
+                      <Link
+                        href={`/admin/projects/${proj.id}`}
+                        className="font-bold text-white hover:text-emerald-400 text-sm line-clamp-1 transition-colors"
+                        title="Click to Edit"
+                      >
                         {proj.title}
-                      </div>
+                      </Link>
                       <div className="text-[11px] text-neutral-400 font-mono mt-0.5 flex items-center gap-2">
-                        <span className="text-emerald-400">/{proj.slug}</span>
+                        <Link
+                          href={`/projects/${proj.slug}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-emerald-400 hover:underline"
+                          title="View Live Page (New Tab)"
+                        >
+                          /{proj.slug}
+                        </Link>
                         <span>•</span>
                         <span>{proj.category}</span>
                       </div>
@@ -82,23 +93,33 @@ export default async function AdminProjectsPage() {
                       )}
                     </td>
 
-                    <td className="px-6 py-4">
-                      <ReorderProjectButtons id={proj.id} currentOrder={proj.order} />
-                    </td>
-
                     <td className="px-6 py-4 text-right">
                       <div className="flex items-center justify-end gap-2">
+                        {/* 1. Open on Portfolio (New Tab) */}
+                        <Link
+                          href={`/projects/${proj.slug}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="p-1.5 rounded-lg bg-neutral-800 text-neutral-300 hover:text-white transition-colors"
+                          title="View on Portfolio (New Tab)"
+                        >
+                          <ExternalLink className="w-3.5 h-3.5" />
+                        </Link>
+
+                        {/* 2. External Live Demo (if present) */}
                         {proj.previewLink && (
                           <a
                             href={proj.previewLink}
                             target="_blank"
                             rel="noreferrer"
-                            className="p-1.5 rounded-lg bg-neutral-800 text-neutral-300 hover:text-white transition-colors"
-                            title="Live Demo"
+                            className="p-1.5 rounded-lg bg-neutral-800 text-emerald-400 hover:text-emerald-300 transition-colors"
+                            title="External Demo Website"
                           >
-                            <ExternalLink className="w-3.5 h-3.5" />
+                            <Globe className="w-3.5 h-3.5" />
                           </a>
                         )}
+
+                        {/* 3. Edit Project */}
                         <Link
                           href={`/admin/projects/${proj.id}`}
                           className="p-1.5 rounded-lg bg-neutral-800 text-neutral-300 hover:text-emerald-400 transition-colors"
@@ -106,6 +127,8 @@ export default async function AdminProjectsPage() {
                         >
                           <Edit3 className="w-3.5 h-3.5" />
                         </Link>
+
+                        {/* 4. Delete Project */}
                         <DeleteProjectButton id={proj.id} title={proj.title} />
                       </div>
                     </td>

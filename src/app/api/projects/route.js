@@ -1,6 +1,17 @@
 import { NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
 import prisma from '@/lib/prisma';
 import { isAuthenticatedAdmin } from '@/lib/auth';
+
+function normalizeImages(images, image) {
+  const list = Array.isArray(images)
+    ? images.map((u) => (typeof u === 'string' ? u.trim() : '')).filter(Boolean)
+    : [];
+  if (list.length === 0 && typeof image === 'string' && image.trim()) {
+    list.push(image.trim());
+  }
+  return list;
+}
 
 export async function GET() {
   try {
@@ -22,11 +33,27 @@ export async function POST(request) {
     }
 
     const body = await request.json();
-    const { title, slug, cardDescription, description, image, previewLink, githubLink, category, technologies, problems, featured, order } = body;
+    const {
+      title,
+      slug,
+      cardDescription,
+      description,
+      image,
+      images,
+      previewLink,
+      githubLink,
+      category,
+      technologies,
+      problems,
+      featured,
+      order,
+    } = body;
 
     if (!title || !slug || !description) {
       return NextResponse.json({ success: false, error: 'Title, slug, and description are required' }, { status: 400 });
     }
+
+    const normalizedImages = normalizeImages(images, image);
 
     const project = await prisma.project.create({
       data: {
@@ -34,16 +61,26 @@ export async function POST(request) {
         slug,
         cardDescription: cardDescription || description.slice(0, 160),
         description,
-        image: image || null,
+        image: normalizedImages[0] || null,
+        images: normalizedImages,
         previewLink: previewLink || null,
         githubLink: githubLink || null,
         category: category || 'Full-Stack Web',
         technologies: Array.isArray(technologies) ? technologies : (technologies || '').split(',').map((t) => t.trim()).filter(Boolean),
         problems: Array.isArray(problems) ? problems : (problems || '').split('\n').map((p) => p.trim()).filter(Boolean),
         featured: featured ?? true,
-        order: order ? parseInt(order, 10) : 0,
+        order: isNaN(parseInt(order, 10)) ? 0 : parseInt(order, 10),
       },
     });
+
+    try {
+      revalidatePath('/', 'page');
+      revalidatePath('/projects', 'page');
+      revalidatePath('/admin/projects', 'page');
+      revalidatePath('/admin/dashboard', 'page');
+    } catch (e) {
+      console.warn('Revalidation notice:', e);
+    }
 
     return NextResponse.json({ success: true, project }, { status: 201 });
   } catch (error) {
@@ -51,4 +88,3 @@ export async function POST(request) {
     return NextResponse.json({ success: false, error: error.message || 'Failed to create project' }, { status: 500 });
   }
 }
-

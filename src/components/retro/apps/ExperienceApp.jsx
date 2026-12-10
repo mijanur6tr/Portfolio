@@ -112,32 +112,6 @@ export const ExperienceApp = () => {
                     <li>Developed role-based dashboards and optimized backend and database performance.</li>
                   </ul>
                 </div>
-
-                {/* Yolast */}
-                <div className="relative pl-4 border-l-2 border-blue-600">
-                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
-                    <h4 className="text-base font-bold text-gray-900">
-                      Full Stack Developer Intern — Yolast
-                    </h4>
-                    <span className="text-xs font-semibold text-gray-600 bg-gray-100 px-2 py-0.5 border border-gray-300 w-fit sm:w-auto mt-1 sm:mt-0">
-                      May 2025 – July 2025
-                    </span>
-                  </div>
-                  <div className="text-xs font-medium text-gray-700 mt-0.5">
-                    Production Full-Stack Internship
-                  </div>
-
-                  <ul className="mt-2.5 space-y-1.5 text-xs text-gray-800 list-disc list-inside leading-relaxed">
-                    <li>Designed and implemented end-to-end authentication systems for production-ready flows.</li>
-                    <li>Built role-based authorization for multiple user types (users, affiliates, service providers, multi-level admins).</li>
-                    <li>Developed secure flows including custom registration, Google OAuth, OTP-based reset password, and user data persistence.</li>
-                    <li>Integrated Razorpay Payment Gateway to handle transactions, subscription logic, and order validations.</li>
-                    <li>Managed and debugged complex application structures.</li>
-                  </ul>
-                  <div className="mt-2 p-2 bg-[#f0f9ff] border border-blue-200 text-[11px] text-blue-900">
-                    <strong>Key Impact:</strong> Strengthened auth security, streamlined user onboarding, and ensured secure payment handling.
-                  </div>
-                </div>
               </div>
             </div>
           )}

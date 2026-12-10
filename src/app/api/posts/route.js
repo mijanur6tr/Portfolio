@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
 import prisma from '@/lib/prisma';
 import { isAuthenticatedAdmin } from '@/lib/auth';
 
@@ -48,10 +49,18 @@ export async function POST(request) {
       },
     });
 
+    try {
+      revalidatePath('/', 'page');
+      revalidatePath('/blog', 'page');
+      revalidatePath('/admin/posts', 'page');
+      revalidatePath('/admin/dashboard', 'page');
+    } catch (e) {
+      console.warn('Revalidation notice:', e);
+    }
+
     return NextResponse.json({ success: true, post }, { status: 201 });
   } catch (error) {
     console.error('Create post error:', error);
     return NextResponse.json({ success: false, error: error.message || 'Failed to create post' }, { status: 500 });
   }
 }
-

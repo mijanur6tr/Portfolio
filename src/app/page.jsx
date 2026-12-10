@@ -39,11 +39,11 @@ export default async function HomePage() {
       <HeroSection />
       <ExperienceSection />
       <ProjectsSection initialProjects={projects} />
-      <CapabilitiesSection />
+      {/* <CapabilitiesSection /> */}
       <EducationSection />
-      <BlogPreviewSection initialPosts={posts} />
+      {/* <BlogPreviewSection initialPosts={posts} /> */}
       <PhilosophyFaqSection />
-      <CtaBannerSection />
+      {/* <CtaBannerSection /> */}
     </div>
   );
 }

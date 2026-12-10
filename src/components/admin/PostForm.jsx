@@ -46,7 +46,8 @@ export default function PostForm({ initialData = null, isEditing = false }) {
     setError('');
 
     try {
-      const url = isEditing ? `/api/posts/${initialData.id}` : '/api/posts';
+      const targetId = initialData?.id || initialData?.slug;
+      const url = isEditing ? `/api/posts/${targetId}` : '/api/posts';
       const method = isEditing ? 'PUT' : 'POST';
 
       const res = await fetch(url, {

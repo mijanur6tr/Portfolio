@@ -14,6 +14,7 @@ model Project {
   cardDescription String
   description     String
   image           String?
+  images          String[] @default([])
   previewLink     String?
   githubLink      String?
   category        String   @default("Full-Stack Web")

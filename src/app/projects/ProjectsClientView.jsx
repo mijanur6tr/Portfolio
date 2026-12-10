@@ -67,26 +67,28 @@ export default function ProjectsClientView({ initialProjects = [] }) {
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filtered.map((project) => (
+          {filtered.map((project) => {
+            const thumbnail = (project.images && project.images[0]) || project.image;
+            return (
             <div
               key={project.id || project.slug}
-              className="group bg-white rounded-none border border-neutral-200 hover:border-neutral-900 transition-all duration-200 flex flex-col justify-between corner-crosshair"
+              className="group bg-white rounded-2xl border border-neutral-200/90 hover:border-emerald-500/50 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden"
             >
               <div>
-                <div className="relative w-full h-36 bg-neutral-100 border-b border-neutral-200 overflow-hidden rounded-none">
-                  {project.image ? (
+                <div className="relative w-full h-48 sm:h-52 bg-neutral-100 border-b border-neutral-200/80 overflow-hidden">
+                  {thumbnail ? (
                     <img
-                      src={project.image}
+                      src={thumbnail}
                       alt={project.title}
-                      className="w-full h-full object-cover object-top group-hover:scale-102 transition-transform duration-300 rounded-none"
+                      className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                     />
                   ) : (
-                    <div className="w-full h-full flex items-center justify-center font-mono text-xs text-neutral-400">
-                      [ System Image ]
+                    <div className="w-full h-full flex items-center justify-center font-mono text-xs text-neutral-400 bg-gradient-to-br from-neutral-100 to-neutral-200/60">
+                      [ System Preview ]
                     </div>
                   )}
-                  <div className="absolute top-2 right-2">
-                    <span className="px-2 py-0.5 rounded-none bg-[#0c0b13]/90 text-white text-[10px] font-mono uppercase tracking-wider border border-white/10">
+                  <div className="absolute top-3 right-3">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#0c0b13]/85 backdrop-blur-sm text-white text-[10px] font-mono uppercase tracking-wider border border-white/10">
                       {project.category}
                     </span>
                   </div>
@@ -160,7 +162,8 @@ export default function ProjectsClientView({ initialProjects = [] }) {
                 </div>
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
       )}
     </div>

@@ -124,7 +124,7 @@ export const Footer = () => {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-12 pt-8 border-t border-neutral-800/80 flex flex-col sm:flex-row items-center justify-between text-[11px] text-neutral-500 gap-4">
+        {/* <div className="mt-12 pt-8 border-t border-neutral-800/80 flex flex-col sm:flex-row items-center justify-between text-[11px] text-neutral-500 gap-4">
           <p>© {new Date().getFullYear()} Mijanur Rahman. Built with Next.js, Neon PostgreSQL & Cloudinary.</p>
           <div className="flex items-center gap-4">
             <Link href="/admin/login" className="hover:text-neutral-400 font-mono">
@@ -136,7 +136,7 @@ export const Footer = () => {
               All systems normal
             </span>
           </div>
-        </div>
+        </div> */}
       </div>
     </footer>
   );

@@ -1,6 +1,6 @@
 import prisma from '@/lib/prisma';
 import Link from 'next/link';
-import { Plus, Edit3, Trash2, ExternalLink, Clock, Tag } from 'lucide-react';
+import { Plus, Edit3, ExternalLink } from 'lucide-react';
 import DeletePostButton from './DeletePostButton';
 
 export const revalidate = 0;
@@ -25,7 +25,7 @@ export default async function AdminPostsPage() {
             Blog Post Management
           </h1>
           <p className="text-xs text-neutral-400 font-mono mt-1">
-            Author, edit, or archive technical articles and development notes
+            Author, edit, preview, or archive technical articles and engineering notes
           </p>
         </div>
 
@@ -49,7 +49,7 @@ export default async function AdminPostsPage() {
             <table className="w-full text-left text-xs">
               <thead className="bg-[#181628] text-neutral-400 font-mono uppercase text-[10px] tracking-wider border-b border-neutral-800">
                 <tr>
-                  <th className="px-6 py-3.5">Title & Category</th>
+                  <th className="px-6 py-3.5">Title & Slug</th>
                   <th className="px-6 py-3.5">Status</th>
                   <th className="px-6 py-3.5">Date</th>
                   <th className="px-6 py-3.5 text-right">Actions</th>
@@ -59,11 +59,24 @@ export default async function AdminPostsPage() {
                 {posts.map((post) => (
                   <tr key={post.id} className="hover:bg-[#161427]/60 transition-colors">
                     <td className="px-6 py-4">
-                      <div className="font-bold text-white text-sm line-clamp-1">
+                      {/* Clickable Title to Edit Post */}
+                      <Link
+                        href={`/admin/posts/${post.id}`}
+                        className="font-bold text-white hover:text-emerald-400 text-sm line-clamp-1 transition-colors"
+                        title="Click to Edit"
+                      >
                         {post.title}
-                      </div>
+                      </Link>
                       <div className="text-[11px] text-neutral-400 font-mono mt-0.5 flex items-center gap-2">
-                        <span className="text-emerald-400">/{post.slug}</span>
+                        <Link
+                          href={`/blog/${post.slug || post.id}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-emerald-400 hover:underline"
+                          title="View Live Article (New Tab)"
+                        >
+                          /{post.slug}
+                        </Link>
                         <span>•</span>
                         <span>{post.category}</span>
                       </div>
@@ -91,14 +104,18 @@ export default async function AdminPostsPage() {
 
                     <td className="px-6 py-4 text-right">
                       <div className="flex items-center justify-end gap-2">
+                        {/* 1. View Live Article in New Tab */}
                         <Link
                           href={`/blog/${post.slug || post.id}`}
                           target="_blank"
+                          rel="noopener noreferrer"
                           className="p-1.5 rounded-lg bg-neutral-800 text-neutral-300 hover:text-white transition-colors"
-                          title="View Live"
+                          title="View Live Article (New Tab)"
                         >
                           <ExternalLink className="w-3.5 h-3.5" />
                         </Link>
+
+                        {/* 2. Edit Post */}
                         <Link
                           href={`/admin/posts/${post.id}`}
                           className="p-1.5 rounded-lg bg-neutral-800 text-neutral-300 hover:text-emerald-400 transition-colors"
@@ -106,6 +123,8 @@ export default async function AdminPostsPage() {
                         >
                           <Edit3 className="w-3.5 h-3.5" />
                         </Link>
+
+                        {/* 3. Delete Post */}
                         <DeletePostButton id={post.id} title={post.title} />
                       </div>
                     </td>
@@ -119,4 +138,3 @@ export default async function AdminPostsPage() {
     </div>
   );
 }
-

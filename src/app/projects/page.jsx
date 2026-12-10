@@ -37,9 +37,6 @@ export default async function ProjectsPage() {
 
         {/* Page Header */}
         <div className="mb-12 pb-6 border-b border-neutral-200">
-          <div className="text-xs font-mono text-neutral-500 uppercase tracking-widest mb-2">
-            // COMPLETE INDEX
-          </div>
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-neutral-950">
             Selected Works & Systems
           </h1>

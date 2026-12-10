@@ -4,17 +4,24 @@ import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { Save, ArrowLeft, Loader2, AlertCircle } from 'lucide-react';
-import CloudinaryUploader from './CloudinaryUploader';
+import CloudinaryUploader, { CloudinaryMultiUploader } from './CloudinaryUploader';
 
 export default function ProjectForm({ initialData = null, isEditing = false }) {
   const router = useRouter();
+
+  const initialImages = Array.isArray(initialData?.images) && initialData.images.length > 0
+    ? initialData.images
+    : initialData?.image
+      ? [initialData.image]
+      : [];
 
   const [formData, setFormData] = useState({
     title: initialData?.title || '',
     slug: initialData?.slug || '',
     cardDescription: initialData?.cardDescription || '',
     description: initialData?.description || '',
-    image: initialData?.image || '',
+    image: initialImages[0] || '',
+    images: initialImages,
     previewLink: initialData?.previewLink || '',
     githubLink: initialData?.githubLink || '',
     category: initialData?.category || 'Full-Stack Web',
@@ -50,7 +57,8 @@ export default function ProjectForm({ initialData = null, isEditing = false }) {
     setError('');
 
     try {
-      const url = isEditing ? `/api/projects/${initialData.id}` : '/api/projects';
+      const targetId = initialData?.id || initialData?.slug;
+      const url = isEditing ? `/api/projects/${targetId}` : '/api/projects';
       const method = isEditing ? 'PUT' : 'POST';
 
       const res = await fetch(url, {
@@ -133,11 +141,11 @@ export default function ProjectForm({ initialData = null, isEditing = false }) {
         </div>
       </div>
 
-      {/* Cloudinary Screenshot Uploader */}
-      <CloudinaryUploader
-        label="Project Screenshot / Preview (Cloudinary CDN)"
-        value={formData.image}
-        onChange={(url) => setFormData({ ...formData, image: url })}
+      {/* Cloudinary Multi-Image Uploader */}
+      <CloudinaryMultiUploader
+        label="Project Screenshots / Gallery (Cloudinary CDN)"
+        values={formData.images}
+        onChange={(urls) => setFormData({ ...formData, images: urls, image: urls[0] || '' })}
       />
 
       {/* Card Short Description */}

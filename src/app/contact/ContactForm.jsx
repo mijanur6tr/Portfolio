@@ -12,7 +12,7 @@ export default function ContactForm() {
   });
 
   const [loading, setLoading] = useState(false);
-  const [status, setStatus] = useState(null); // { success: boolean, message: string }
+  const [status, setStatus] = useState(null);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -35,7 +35,7 @@ export default function ContactForm() {
       if (res.ok && data.success) {
         setStatus({
           success: true,
-          message: 'Transmission received successfully! I will reply shortly.',
+          message: 'Transmission received! I will reply within 12 hours.',
         });
         setFormData({ name: '', email: '', subject: '', message: '' });
       } else {
@@ -55,10 +55,10 @@ export default function ContactForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
+    <form onSubmit={handleSubmit} className="space-y-3">
       {status && (
         <div
-          className={`p-4 rounded-xl text-xs flex items-center gap-2.5 font-medium ${
+          className={`p-3 rounded-lg text-xs flex items-center gap-2 font-medium ${
             status.success
               ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
               : 'bg-red-50 text-red-800 border border-red-200'
@@ -73,9 +73,9 @@ export default function ContactForm() {
         </div>
       )}
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
-          <label className="block text-xs font-mono uppercase tracking-wider text-neutral-600 mb-1.5">
+          <label className="block text-[11px] font-mono uppercase tracking-wider text-neutral-600 mb-1">
             Your Name <span className="text-emerald-500">*</span>
           </label>
           <input
@@ -85,12 +85,12 @@ export default function ContactForm() {
             value={formData.name}
             onChange={handleChange}
             placeholder="e.g. Alex Vance"
-            className="w-full px-3.5 py-2.5 rounded-lg border border-neutral-300 text-xs focus:outline-none focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900"
+            className="w-full px-3 py-2 rounded-lg border border-neutral-300 text-xs focus:outline-none focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900"
           />
         </div>
 
         <div>
-          <label className="block text-xs font-mono uppercase tracking-wider text-neutral-600 mb-1.5">
+          <label className="block text-[11px] font-mono uppercase tracking-wider text-neutral-600 mb-1">
             Your Email <span className="text-emerald-500">*</span>
           </label>
           <input
@@ -100,13 +100,13 @@ export default function ContactForm() {
             value={formData.email}
             onChange={handleChange}
             placeholder="alex@company.com"
-            className="w-full px-3.5 py-2.5 rounded-lg border border-neutral-300 text-xs focus:outline-none focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900"
+            className="w-full px-3 py-2 rounded-lg border border-neutral-300 text-xs focus:outline-none focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900"
           />
         </div>
       </div>
 
       <div>
-        <label className="block text-xs font-mono uppercase tracking-wider text-neutral-600 mb-1.5">
+        <label className="block text-[11px] font-mono uppercase tracking-wider text-neutral-600 mb-1">
           Subject / Project Scope
         </label>
         <input
@@ -115,43 +115,44 @@ export default function ContactForm() {
           value={formData.subject}
           onChange={handleChange}
           placeholder="e.g. Full-Stack Next.js Project / Team Opportunity"
-          className="w-full px-3.5 py-2.5 rounded-lg border border-neutral-300 text-xs focus:outline-none focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900"
+          className="w-full px-3 py-2 rounded-lg border border-neutral-300 text-xs focus:outline-none focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900"
         />
       </div>
 
       <div>
-        <label className="block text-xs font-mono uppercase tracking-wider text-neutral-600 mb-1.5">
+        <label className="block text-[11px] font-mono uppercase tracking-wider text-neutral-600 mb-1">
           Message Specification <span className="text-emerald-500">*</span>
         </label>
         <textarea
           required
-          rows={5}
+          rows={3}
           name="message"
           value={formData.message}
           onChange={handleChange}
           placeholder="Outline project timeline, goals, deliverables, or role requirements..."
-          className="w-full px-3.5 py-2.5 rounded-lg border border-neutral-300 text-xs focus:outline-none focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900 resize-y"
+          className="w-full px-3 py-2 rounded-lg border border-neutral-300 text-xs focus:outline-none focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900 resize-y"
         />
       </div>
 
-      <button
-        type="submit"
-        disabled={loading}
-        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full bg-[#0df69e] text-neutral-950 font-semibold text-xs uppercase tracking-wider hover:bg-[#00e58d] transition-all disabled:opacity-50 cursor-pointer shadow-sm"
-      >
-        {loading ? (
-          <>
-            <Loader2 className="w-4 h-4 animate-spin" />
-            <span>Transmitting...</span>
-          </>
-        ) : (
-          <>
-            <Send className="w-3.5 h-3.5" />
-            <span>Transmit Message</span>
-          </>
-        )}
-      </button>
+      <div className="pt-1">
+        <button
+          type="submit"
+          disabled={loading}
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-[#0df69e] text-neutral-950 font-semibold text-xs uppercase tracking-wider hover:bg-[#00e58d] transition-all disabled:opacity-50 cursor-pointer shadow-sm"
+        >
+          {loading ? (
+            <>
+              <Loader2 className="w-3.5 h-3.5 animate-spin" />
+              <span>Transmitting...</span>
+            </>
+          ) : (
+            <>
+              <Send className="w-3.5 h-3.5" />
+              <span>Transmit Message</span>
+            </>
+          )}
+        </button>
+      </div>
     </form>
   );
 }
-
