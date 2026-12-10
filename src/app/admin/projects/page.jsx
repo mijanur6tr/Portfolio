@@ -59,13 +59,13 @@ export default async function AdminProjectsPage() {
                   <tr key={proj.id} className="hover:bg-[#161427]/60 transition-colors">
                     <td className="px-6 py-4">
                       {/* Clickable Title to Edit Project */}
-                      <Link
+                      <a
                         href={`/admin/projects/${proj.id}`}
                         className="font-bold text-white hover:text-emerald-400 text-sm line-clamp-1 transition-colors"
                         title="Click to Edit"
                       >
                         {proj.title}
-                      </Link>
+                      </a>
                       <div className="text-[11px] text-neutral-400 font-mono mt-0.5 flex items-center gap-2">
                         <Link
                           href={`/projects/${proj.slug}`}
@@ -120,13 +120,13 @@ export default async function AdminProjectsPage() {
                         )}
 
                         {/* 3. Edit Project */}
-                        <Link
+                        <a
                           href={`/admin/projects/${proj.id}`}
                           className="p-1.5 rounded-lg bg-neutral-800 text-neutral-300 hover:text-emerald-400 transition-colors"
                           title="Edit Project"
                         >
                           <Edit3 className="w-3.5 h-3.5" />
-                        </Link>
+                        </a>
 
                         {/* 4. Delete Project */}
                         <DeleteProjectButton id={proj.id} title={proj.title} />
