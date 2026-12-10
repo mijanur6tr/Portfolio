@@ -88,7 +88,7 @@ export const HeroSection = () => {
               transition={{ duration: 0.5, delay: 0.16, ease: EASE }}
               className="text-base sm:text-lg text-neutral-600 max-w-2xl leading-relaxed"
             >
-              I am <span className="font-semibold text-neutral-900">Mijanur Rahman</span> — Chief Technology Officer at <span className="font-semibold text-neutral-900">MAJHI</span>. I lead engineering strategy, cloud architecture, and high-concurrency platforms designed for real-world business impact.
+              I am <span className="font-semibold text-neutral-900">Mijanur Rahman</span> Chief Technology Officer at <span className="font-semibold text-neutral-900">MAJHI</span>. I lead engineering strategy, cloud architecture, and high-concurrency platforms designed for real-world business impact.
             </motion.p>
 
             {/* Action Buttons */}
